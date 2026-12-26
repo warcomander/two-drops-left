@@ -25,11 +25,17 @@ def note_text():
     return " ".join(BEATS)
 
 
-def main():
-    text = note_text()
-    # Gate: UTF-8 text of 1 to 180 characters, not only whitespace.
+def validate(text):
+    """Check the gate: UTF-8 text of 1-180 chars, not only whitespace."""
     assert text.strip(), "note must not be blank"
     assert 1 <= len(text) <= 180, len(text)
+    # One taped line: no newline may sneak into the note.
+    assert "\n" not in text, "note must stay one line"
+    return text
+
+
+def main():
+    text = validate(note_text())
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(text)
